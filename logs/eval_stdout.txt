@@ -1,0 +1,7 @@
+device: cuda
+checkpoint: checkpoints/lenet5_final.pt (seed 1998, epochs 20)
+test images: 10000
+misclassified: 184
+test error: 1.84%
+mean test loss (y_D): 2.181247
+final_metrics.json says 184 misclassified -> MATCH

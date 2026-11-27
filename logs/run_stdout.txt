@@ -1,0 +1,155 @@
+== [1/5] docker build
+Thu, Nov 26, 2026  6:58:45 AM
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 269B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516
+#4 resolve docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516 0.0s done
+#4 DONE 0.1s
+
+#5 [2/2] WORKDIR /work
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers 0.0s done
+#6 exporting manifest sha256:366b83c78be71972fe06ae422ec01f12163d4e5fa90ec930a1d2cfc22c8e1f47 done
+#6 exporting config sha256:8ff1f28ee91894f01a5c61ee5b6f4c82e58ed291912a6bec4f9a474bb59b5fc1 done
+#6 exporting attestation manifest sha256:1d47b2e84eb308de50c22113a1c32f83a81358a277cb02fb628a0111ffec2641
+#6 exporting attestation manifest sha256:1d47b2e84eb308de50c22113a1c32f83a81358a277cb02fb628a0111ffec2641 0.0s done
+#6 exporting manifest list sha256:e2209afe7cf13b6991a695fbc7bf92bf06b758bb510b9f981dc43d35d0260199 0.0s done
+#6 naming to docker.io/library/lenet5-lecun98:1 done
+#6 unpacking to docker.io/library/lenet5-lecun98:1 0.0s done
+#6 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/lqm4povut7ylvak4x0xcn83gt
+== [2/5] GPU check inside container
+Thu Nov 26 06:58:47 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.64.01              Driver Version: 576.80         CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3080 ...    On  |   00000000:01:00.0 Off |                  N/A |
+| N/A   66C    P8             13W /   80W |       4MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+torch 2.9.1+cu126 torchvision 0.24.1+cu126 cuda 12.6 available True device NVIDIA GeForce RTX 3080 Laptop GPU
+== [3/5] MNIST download + checksums
+# sha256
+0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7  t10k-images-idx3-ubyte
+8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6  t10k-images-idx3-ubyte.gz
+ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2  t10k-labels-idx1-ubyte
+f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6  t10k-labels-idx1-ubyte.gz
+ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db  train-images-idx3-ubyte
+440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609  train-images-idx3-ubyte.gz
+65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5  train-labels-idx1-ubyte
+3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c  train-labels-idx1-ubyte.gz
+# md5
+2646ac647ad5339dbf082846283269ea  t10k-images-idx3-ubyte
+9fb629c4189551a2d022fa330f9573f3  t10k-images-idx3-ubyte.gz
+27ae3e4e09519cfbb04c329615203637  t10k-labels-idx1-ubyte
+ec29112dd5afa0611ce80d1b7f02629c  t10k-labels-idx1-ubyte.gz
+6bbc9ace898e44ae57da46a324031adb  train-images-idx3-ubyte
+f68b3c2dcbeaaa9fbdd348bbdeb94873  train-images-idx3-ubyte.gz
+a25bea736e30d166cdddb491f175f624  train-labels-idx1-ubyte
+d53e105ee54ea40749a09fcbcd1e9432  train-labels-idx1-ubyte.gz
+== [4/5] train (seed 1998, eta scale 0.1)
+torch 2.9.1+cu126  cuda 12.6  cudnn 91002  gpu NVIDIA GeForce RTX 3080 Laptop GPU  seed 1998  eta_scale 0.1
+train (60000, 1, 32, 32)  test (10000, 1, 32, 32)  input range [-0.100, 1.175]
+free parameters: 60000 (paper: 156+12+1516+32+48120+10164 = 60000)
+graph-vs-eager check after 200 steps: max |param diff| = 0.000e+00
+epoch=0  eta=  eff_lr_min=  eff_lr_max=  train_loss_during_pass=  train_error_during_pass_pct=  train_loss=83.921794  train_error_pct=90.13  train_misclassified=54077  test_loss=83.922713  test_error_pct=90.20  test_misclassified=9020  seconds=0
+epoch=1  eta=5e-05  eff_lr_min=1.896e-05  eff_lr_max=2.500e-03  train_loss_during_pass=15.686775  train_error_during_pass_pct=10.50  train_loss=14.231275  train_error_pct=7.73  train_misclassified=4640  test_loss=13.505416  test_error_pct=7.14  test_misclassified=714  seconds=18.6
+epoch=2  eta=5e-05  eff_lr_min=3.613e-06  eff_lr_max=2.500e-03  train_loss_during_pass=5.379753  train_error_during_pass_pct=3.81  train_loss=3.595334  train_error_pct=2.73  train_misclassified=1636  test_loss=3.738630  test_error_pct=2.91  test_misclassified=291  seconds=20.9
+epoch=3  eta=2e-05  eff_lr_min=2.540e-06  eff_lr_max=1.000e-03  train_loss_during_pass=3.268467  train_error_during_pass_pct=2.50  train_loss=2.797111  train_error_pct=2.13  train_misclassified=1280  test_loss=3.025755  test_error_pct=2.44  test_misclassified=244  seconds=19.3
+epoch=4  eta=2e-05  eff_lr_min=4.310e-06  eff_lr_max=1.000e-03  train_loss_during_pass=2.771010  train_error_during_pass_pct=2.10  train_loss=2.416377  train_error_pct=1.76  train_misclassified=1056  test_loss=2.818924  test_error_pct=2.37  test_misclassified=237  seconds=20.0
+epoch=5  eta=2e-05  eff_lr_min=4.606e-06  eff_lr_max=1.000e-03  train_loss_during_pass=2.431716  train_error_during_pass_pct=1.85  train_loss=2.182312  train_error_pct=1.57  train_misclassified=943  test_loss=2.662793  test_error_pct=2.17  test_misclassified=217  seconds=24.6
+epoch=6  eta=1e-05  eff_lr_min=2.271e-06  eff_lr_max=5.000e-04  train_loss_during_pass=2.064063  train_error_during_pass_pct=1.48  train_loss=1.887254  train_error_pct=1.29  train_misclassified=777  test_loss=2.448385  test_error_pct=2.04  test_misclassified=204  seconds=24.6
+epoch=7  eta=1e-05  eff_lr_min=2.422e-06  eff_lr_max=5.000e-04  train_loss_during_pass=1.905233  train_error_during_pass_pct=1.31  train_loss=1.792115  train_error_pct=1.21  train_misclassified=726  test_loss=2.385326  test_error_pct=1.96  test_misclassified=196  seconds=29.1
+epoch=8  eta=1e-05  eff_lr_min=2.032e-06  eff_lr_max=5.000e-04  train_loss_during_pass=1.781100  train_error_during_pass_pct=1.21  train_loss=1.688184  train_error_pct=1.12  train_misclassified=675  test_loss=2.333262  test_error_pct=1.91  test_misclassified=191  seconds=36.0
+epoch=9  eta=5e-06  eff_lr_min=1.163e-06  eff_lr_max=2.500e-04  train_loss_during_pass=1.658154  train_error_during_pass_pct=1.11  train_loss=1.601493  train_error_pct=1.04  train_misclassified=627  test_loss=2.284518  test_error_pct=1.90  test_misclassified=190  seconds=29.5
+epoch=10  eta=5e-06  eff_lr_min=8.863e-07  eff_lr_max=2.500e-04  train_loss_during_pass=1.606282  train_error_during_pass_pct=1.06  train_loss=1.555889  train_error_pct=0.99  train_misclassified=597  test_loss=2.264096  test_error_pct=1.89  test_misclassified=189  seconds=32.7
+epoch=11  eta=5e-06  eff_lr_min=1.290e-06  eff_lr_max=2.500e-04  train_loss_during_pass=1.568589  train_error_during_pass_pct=1.03  train_loss=1.522076  train_error_pct=0.97  train_misclassified=583  test_loss=2.245655  test_error_pct=1.87  test_misclassified=187  seconds=32.7
+epoch=12  eta=5e-06  eff_lr_min=1.439e-06  eff_lr_max=2.500e-04  train_loss_during_pass=1.528776  train_error_during_pass_pct=0.99  train_loss=1.486042  train_error_pct=0.95  train_misclassified=569  test_loss=2.224226  test_error_pct=1.86  test_misclassified=186  seconds=31.5
+epoch=13  eta=1.0000000000000002e-06  eff_lr_min=1.977e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.475226  train_error_during_pass_pct=0.94  train_loss=1.455572  train_error_pct=0.91  train_misclassified=547  test_loss=2.206393  test_error_pct=1.87  test_misclassified=187  seconds=29.3
+epoch=14  eta=1.0000000000000002e-06  eff_lr_min=2.063e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.459192  train_error_during_pass_pct=0.92  train_loss=1.445184  train_error_pct=0.90  train_misclassified=542  test_loss=2.201429  test_error_pct=1.87  test_misclassified=187  seconds=35.3
+epoch=15  eta=1.0000000000000002e-06  eff_lr_min=2.432e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.450432  train_error_during_pass_pct=0.93  train_loss=1.435975  train_error_pct=0.90  train_misclassified=538  test_loss=2.196671  test_error_pct=1.87  test_misclassified=187  seconds=40.6
+epoch=16  eta=1.0000000000000002e-06  eff_lr_min=2.466e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.441067  train_error_during_pass_pct=0.92  train_loss=1.427742  train_error_pct=0.89  train_misclassified=535  test_loss=2.193136  test_error_pct=1.87  test_misclassified=187  seconds=41.3
+epoch=17  eta=1.0000000000000002e-06  eff_lr_min=2.766e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.433078  train_error_during_pass_pct=0.92  train_loss=1.420247  train_error_pct=0.89  train_misclassified=534  test_loss=2.189982  test_error_pct=1.85  test_misclassified=185  seconds=43.0
+epoch=18  eta=1.0000000000000002e-06  eff_lr_min=2.623e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.425329  train_error_during_pass_pct=0.91  train_loss=1.412925  train_error_pct=0.89  train_misclassified=531  test_loss=2.187198  test_error_pct=1.84  test_misclassified=184  seconds=27.9
+epoch=19  eta=1.0000000000000002e-06  eff_lr_min=2.495e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.418102  train_error_during_pass_pct=0.90  train_loss=1.405863  train_error_pct=0.88  train_misclassified=525  test_loss=2.183649  test_error_pct=1.85  test_misclassified=185  seconds=18.6
+epoch=20  eta=1.0000000000000002e-06  eff_lr_min=2.640e-07  eff_lr_max=5.000e-05  train_loss_during_pass=1.410752  train_error_during_pass_pct=0.89  train_loss=1.399454  train_error_pct=0.87  train_misclassified=524  test_loss=2.181152  test_error_pct=1.84  test_misclassified=184  seconds=18.6
+{
+  "test_error_pct": 1.84,
+  "test_misclassified": 184,
+  "test_total": 10000,
+  "train_error_pct": 0.8733,
+  "train_misclassified": 524,
+  "train_total": 60000,
+  "seed": 1998,
+  "epochs": 20,
+  "mu": 0.02,
+  "eta_scale": 0.1,
+  "eta_schedule": [
+    5e-05,
+    5e-05,
+    2e-05,
+    2e-05,
+    2e-05,
+    1e-05,
+    1e-05,
+    1e-05,
+    5e-06,
+    5e-06,
+    5e-06,
+    5e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    1.0000000000000002e-06
+  ],
+  "hessian_samples": 500,
+  "optimizer": "SDLM, per-pattern updates (batch size 1)",
+  "torch_version": "2.9.1+cu126",
+  "cuda_version": "12.6",
+  "cudnn_version": 91002,
+  "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "python": "3.11.14",
+  "checkpoint": "checkpoints/lenet5_final.pt",
+  "training_seconds": 574.2
+}
+== [5/5] standalone eval from checkpoint
+device: cuda
+checkpoint: checkpoints/lenet5_final.pt (seed 1998, epochs 20)
+test images: 10000
+misclassified: 184
+test error: 1.84%
+mean test loss (y_D): 2.181247
+final_metrics.json says 184 misclassified -> MATCH
+Thu, Nov 26, 2026  7:08:54 AM
+== done

@@ -1,0 +1,4 @@
+tensors: {'c1_w': (6, 1, 5, 5), 'c1_b': (6,), 's2_c': (6,), 's2_b': (6,), 'c3_w': (16, 6, 5, 5), 'c3_b': (16,), 's4_c': (16,), 's4_b': (16,), 'c5_w': (120, 16, 5, 5), 'c5_b': (120,), 'f6_w': (84, 120), 'f6_b': (84,), 'c3_mask': (16, 6, 1, 1), 'rbf': (10, 84)}
+C3 weights outside Table I mask that are nonzero: 0
+test: n=10000 misclassified=184 error=1.84% mean_yD=2.181152
+train: n=60000 misclassified=524 error=0.87% mean_yD=1.399454
